@@ -1,0 +1,351 @@
+/* ==========================================================================
+   STAGE 1: HERO – ABOVE THE CLOUDS
+   ========================================================================== */
+
+.hero-stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: auto;
+}
+
+.hero-sky-layer {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  z-index: 1;
+  will-change: transform, opacity;
+}
+
+.hero-sky-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Rising sunrise glow behind the cloud horizon */
+.hero-sun-group {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: min(72vw, 760px);
+  height: min(72vw, 760px);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  will-change: transform, opacity;
+  z-index: 2;
+}
+
+.hero-sun-halo {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      rgba(255, 246, 209, 0.92) 0%,
+      rgba(255, 214, 128, 0.56) 24%,
+      rgba(255, 194, 102, 0.22) 52%,
+      rgba(255, 255, 255, 0) 74%);
+  filter: blur(18px);
+}
+
+.hero-sun-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 18%;
+  height: 18%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+      #ffffff 0%,
+      #fff7d6 45%,
+      rgba(255, 214, 120, 0.4) 100%);
+  box-shadow: 0 0 80px 30px rgba(255, 224, 145, 0.65);
+}
+
+/* Hero overlay — adapts between light and dark themes while keeping clouds visible */
+.hero-fog-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--theme-hero-overlay);
+  z-index: var(--theme-hero-overlay-z);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* Hero editorial UI — always above clouds & atmospheric layers */
+.hero-ui {
+  --hero-card-gap: 35px;
+  --hero-top-gap: calc(var(--navbar-height) + var(--hero-card-gap));
+  --hero-bottom-gap: var(--hero-card-gap);
+  --hero-edge-gap: 60px;
+  --hero-card-gap-x: 60px;
+  --hero-news-width: 387px;
+  --hero-slider-right: calc(var(--hero-edge-gap) + var(--hero-news-width) + var(--hero-card-gap-x));
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  padding: var(--hero-top-gap) var(--hero-slider-right) var(--hero-bottom-gap) var(--hero-edge-gap);
+  pointer-events: auto;
+  will-change: transform, opacity, filter;
+}
+
+/* Hero Product Showcase Slider Card filling viewport bounds inside exact gaps */
+.hero-product-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 26px;
+  box-shadow:
+    inset 0 1px 0 var(--theme-gloss-edge),
+    0 20px 50px rgba(6, 78, 59, 0.25);
+}
+
+.hero-product-card:hover {
+  box-shadow:
+    inset 0 1px 0 var(--theme-gloss-edge),
+    0 26px 60px rgba(6, 78, 59, 0.32);
+}
+
+.hero-slider__viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.hero-slide {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-slide--active {
+  position: relative;
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.hero-slide--enter {
+  position: relative;
+  animation: heroSlideInLeft 0.6s ease-in-out forwards;
+}
+
+.hero-slide--exit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  animation: heroSlideOutRight 0.6s ease-in-out forwards;
+}
+
+.hero-slide--idle {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translate3d(-100%, 0, 0);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+@keyframes heroSlideInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroSlideOutRight {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+
+  to {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+.hero-slide__trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  border-radius: inherit;
+}
+
+.hero-slide__trigger:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: -3px;
+}
+
+.hero-slide__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: inherit;
+}
+
+/* Daily Top News Card inside Hero right space */
+.hero-ui .hero-news-card {
+  position: absolute;
+  top: var(--hero-top-gap);
+  bottom: var(--hero-bottom-gap);
+  right: var(--hero-edge-gap);
+  width: var(--hero-news-width);
+  min-width: 280px;
+  border-radius: 26px;
+  background-color: var(--theme-card-white-surface);
+  box-shadow:
+    inset 0 1px 0 var(--theme-gloss-edge),
+    0 20px 50px rgba(6, 78, 59, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-ui .hero-news-card:hover {
+  transform: none;
+  box-shadow:
+    inset 0 1px 0 var(--theme-gloss-edge),
+    0 26px 60px rgba(6, 78, 59, 0.32);
+}
+
+.hero-news__header {
+  padding: 18px 20px 14px;
+  border-bottom: 1px solid var(--theme-card-border);
+  flex-shrink: 0;
+}
+
+.hero-news__title {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--theme-heading);
+  margin-bottom: 3px;
+  transition: color 0.3s ease;
+}
+
+.hero-news__date {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: var(--theme-body);
+  opacity: 0.85;
+  transition: color 0.3s ease;
+}
+
+.hero-news__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  list-style: none;
+  padding: 6px 10px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--theme-accent) transparent;
+}
+
+.hero-news__list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.hero-news__list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.hero-news__list::-webkit-scrollbar-thumb {
+  background-color: var(--theme-accent);
+  border-radius: 999px;
+}
+
+.hero-news__item {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--theme-card-border);
+  border-radius: 12px;
+  transition: background-color 0.2s ease;
+}
+
+.hero-news__item:last-child {
+  border-bottom: none;
+}
+
+.hero-news__item:hover {
+  background-color: var(--theme-pill-bg);
+}
+
+.hero-news__headline {
+  font-family: var(--font-heading);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: var(--theme-heading);
+  margin-bottom: 6px;
+}
+
+.hero-news__link,
+.hero-news__plain {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: inherit;
+}
+
+.hero-news__link:hover {
+  color: var(--theme-accent);
+}
+
+.hero-news__link:focus-visible {
+  outline: 2px solid var(--theme-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.hero-news__meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--theme-body);
+  opacity: 0.85;
+}
+
+@media (max-width: 1024px) {
+  .hero-ui {
+    --hero-slider-right: var(--hero-edge-gap);
+  }
+
+  .hero-ui .hero-news-card {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-ui {
+    --hero-edge-gap: 12px;
+    --hero-card-gap-x: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .hero-slide--enter,
+  .hero-slide--exit {
+    animation: none !important;
+  }
+
+  .hero-ui .hero-news-card,
+  .hero-news__title,
+  .hero-news__date {
+    transition: none;
+  }
+}

@@ -1,0 +1,116 @@
+.trending-products-section {
+  padding: clamp(56px, 8vh, 96px) 0;
+}
+
+.trending-products-header {
+  margin-bottom: clamp(28px, 4vh, 40px);
+}
+
+.trending-products-title {
+  color: var(--theme-heading);
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.8vw, 3.1rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.trending-products-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  gap: 18px;
+}
+
+.trending-product-reveal {
+  min-width: 0;
+}
+
+.trending-product-card {
+  display: flex;
+  width: 100%;
+  min-height: 188px;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 20px 14px;
+  border-radius: 22px;
+  background-color: var(--theme-card-white-surface);
+  color: var(--theme-heading);
+  text-align: center;
+  text-decoration: none;
+}
+
+.trending-product-visual {
+  display: grid;
+  width: 68px;
+  height: 68px;
+  flex: 0 0 68px;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: #ECFDF5;
+  color: #064E3B;
+}
+
+.trending-product-icon-svg {
+  width: 42px;
+  height: 42px;
+}
+
+.trending-product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.trending-product-name {
+  display: -webkit-box;
+  overflow: hidden;
+  max-width: 100%;
+  color: inherit;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.trending-product-card:hover,
+.trending-product-card:focus-visible {
+  background-color: #ECFDF5;
+  background-image: none;
+  color: #064E3B;
+}
+
+.trending-product-card:hover::before,
+.trending-product-card:hover::after,
+.trending-product-card:focus-visible::before,
+.trending-product-card:focus-visible::after {
+  display: none;
+}
+
+.trending-product-card:focus-visible {
+  outline: 3px solid var(--lime);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1199px) {
+  .trending-products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 899px) {
+  .trending-products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .trending-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
